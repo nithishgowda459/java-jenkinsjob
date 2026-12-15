@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        GIT_REPO = 'https://github.com/nithishgowda459/Jenkins-Java.git'
+        GIT_REPO = https://github.com/nithishgowda459/java-jenkinsjob.git
         AWS_REGION = 'ap-south-1'
         ECR_REPO_NAME = 'java-jenkins'
         ECR_PUBLIC_REPO_URI = 'public.ecr.aws/u9k2w8s2/java-jenkins'
