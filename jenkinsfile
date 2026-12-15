@@ -9,7 +9,7 @@ pipeline {
         IMAGE_TAG = 'latest'
         AWS_ACCOUNT_ID = '757211052281'
         IMAGE_URI = "${ECR_PUBLIC_REPO_URI}:${IMAGE_TAG}"
-        EKS_CLUSTER = 'my-eks-cluster'
+        EKS_CLUSTER = ''ng-eks-cluster''
         AWS_ACCESS_KEY_ID = credentials('aws-access-key')
         AWS_SECRET_ACCESS_KEY = credentials('aws-secret-access-key')    
     }
@@ -49,6 +49,19 @@ pipeline {
                 }
             }
         }
+        
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('sonarqube') {
+                    sh '''
+                        mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                          -Dsonar.organization=nithishgowda459 \
+                          -Dsonar.projectKey=nithishgowda459_Jenkins-Java \
+                          -Denforcer.skip=true
+                    '''
+                }     
+            }           
+        }
 
         stage('Login to AWS ECR') {
             steps {
@@ -69,6 +82,15 @@ pipeline {
                         docker build -t ${IMAGE_URI} .
                     '''
                 }
+            }
+        }
+        stage('Trivy Scan') {
+            steps {
+                sh '''
+                    export TMPDIR=/var/lib/jenkins/trivy-tmp            
+                    echo "Scanning image with Trivy..."
+                    trivy image --severity HIGH,CRITICAL --exit-code 0 ${IMAGE_URI}
+                '''
             }
         }
 
