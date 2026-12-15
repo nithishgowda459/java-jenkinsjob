@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: java-app
+  name: javajenkins
   labels:
-    app: java-app
+    app: javajenkins
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: java-app
+      app: javajenkins
   template:
     metadata:
       labels:
-        app: java-app
+        app: javajenkins
     spec:
       containers:
-        - name: java-app
-          image: public.ecr.aws/k0c8q8z5/jenkinsecr:latest
+        - name:javajenkins
+          image: public.ecr.aws/u9k2w8s2/java-jenkins:latest
           ports:
             - containerPort: 8080
