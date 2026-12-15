@@ -56,7 +56,7 @@ pipeline {
                     sh '''
                         mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                           -Dsonar.organization=nithishgowda459 \
-                          -Dsonar.projectKey=nithishgowda459_Jenkins-Java \
+                          -Dsonar.projectKey=nithishgowda459_java-jenkinsjob \
                           -Denforcer.skip=true
                     '''
                 }     
