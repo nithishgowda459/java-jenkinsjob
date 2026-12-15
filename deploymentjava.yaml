@@ -15,7 +15,7 @@ spec:
         app: javajenkins
     spec:
       containers:
-        - name:javajenkins
+        - name: javajenkins
           image: public.ecr.aws/u9k2w8s2/java-jenkins:latest
           ports:
             - containerPort: 8080
